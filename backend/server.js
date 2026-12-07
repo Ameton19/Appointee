@@ -1,7 +1,6 @@
 
 import dotenv from "dotenv";
 
-// Load environment variables before importing application modules
 dotenv.config();
 
 const { default: app } = await import("./app.js");
@@ -13,7 +12,7 @@ const startServer = async () => {
   try {
     await connectDB();
 
-    app.listen(PORT, () => {
+    app.listen(PORT, "0.0.0.0", () => {
       console.log(`Appointee server running on port ${PORT}`);
     });
   } catch (error) {
