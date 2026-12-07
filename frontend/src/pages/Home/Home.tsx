@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import api from "../../services/api";
 import { useNavigate } from "react-router-dom";
-
+import { Link } from "react-router-dom";
 import {
   Search,
   MapPin,
@@ -417,13 +417,13 @@ function Home() {
             and manage your appointments.
           </p>
 
-          <a
-            href="/register"
-            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-7 py-3 font-bold text-purple-700 transition hover:bg-purple-50"
-          >
-            Get Started
-            <ArrowRight size={18} />
-          </a>
+          <Link
+  to="/register"
+  className="mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-7 py-3 font-bold text-purple-700 transition hover:bg-purple-50"
+>
+  Get Started
+  <ArrowRight size={18} />
+</Link>
         </div>
       </section>
 
