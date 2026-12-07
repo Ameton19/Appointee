@@ -22,15 +22,17 @@ function Navbar() {
     <nav className="sticky top-0 z-50 border-b border-gray-100 bg-white">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
 
-        {/* Logo */}
+      
+{/* Logo */}
 <Link to="/" className="flex items-center">
   <img
-    src="http://localhost:5173/appointee-logo.jpg"
+    src="/appointee-logo.jpg"
     alt="Appointee Logo"
     className="h-16 w-auto object-contain"
     style={{ display: "block", minWidth: "150px" }}
   />
 </Link>
+
 
         {/* Desktop navigation */}
         <div className="hidden items-center gap-8 md:flex">
