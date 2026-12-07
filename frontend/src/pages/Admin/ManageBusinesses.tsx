@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Building2, CheckCircle, Clock, Ban } from "lucide-react";
+import { ArrowLeft, Building2, CheckCircle, Ban } from "lucide-react";
 
 import api from "../../services/api";
 

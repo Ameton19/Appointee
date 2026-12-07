@@ -16,7 +16,6 @@ import {
   UserRound,
   Save,
   X,
-  CalendarCheck,
   History,
 } from "lucide-react";
 
