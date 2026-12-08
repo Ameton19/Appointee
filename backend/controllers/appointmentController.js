@@ -319,6 +319,14 @@ export const createAppointment = async (req, res) => {
         throw new Error("This business is unavailable for bookings.");
       }
 
+      // Business owners cannot book appointments with their own businesses
+if (
+  req.user.role === "business" &&
+  business.owner.toString() === req.user._id.toString()
+) {
+  throw new Error("You cannot book appointments with your own business.");
+}
+
       const service = await Service.findOne({
         _id: serviceId,
         business: businessId,

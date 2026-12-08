@@ -1,8 +1,12 @@
 
 import axios from "axios";
 
+const API_URL = import.meta.env.DEV
+  ? "http://localhost:5000/api"
+  : "https://appointee-production.up.railway.app/api";
+
 const api = axios.create({
-  baseURL: "https://appointee-production.up.railway.app/api",
+  baseURL: API_URL,
   headers: {
     "Content-Type": "application/json",
   },

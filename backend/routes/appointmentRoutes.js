@@ -20,23 +20,23 @@ const router = express.Router();
 // View available appointment slots
 router.get("/available-slots", getAvailableSlots);
 
-// Create an appointment
+// Customers and business owners can book appointments
 router.post(
   "/",
   protect,
-  authorizeRoles("customer"),
+  authorizeRoles("customer", "business"),
   createAppointment
 );
 
-// Customer views personal appointments
+// Customers and business owners view appointments they have booked
 router.get(
   "/my-appointments",
   protect,
-  authorizeRoles("customer"),
+  authorizeRoles("customer", "business"),
   getMyAppointments
 );
 
-// Business owner views received appointments
+// Business owners and admins view appointments received by a business
 router.get(
   "/business/:businessId",
   protect,
@@ -44,7 +44,7 @@ router.get(
   getBusinessAppointments
 );
 
-// Business owner or admin updates appointment status
+// Business owners and admins update incoming appointment status
 router.patch(
   "/:id/status",
   protect,
@@ -52,14 +52,12 @@ router.patch(
   updateAppointmentStatus
 );
 
-// Customer cancels an appointment
+// Customers and business owners can cancel appointments they booked
 router.patch(
   "/:id/cancel",
   protect,
-  authorizeRoles("customer"),
+  authorizeRoles("customer", "business"),
   cancelAppointment
 );
 
 export default router;
-
- 

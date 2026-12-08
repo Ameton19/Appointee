@@ -9,6 +9,7 @@ import {
   deleteBusiness,
   getApprovedBusinesses,
   getPublicBusinessById,
+  uploadBusinessLogo,
 } from "../controllers/businessController.js";
 
 import {
@@ -16,13 +17,12 @@ import {
   authorizeRoles,
 } from "../middleware/authMiddleware.js";
 
+import upload from "../middleware/uploadMiddleware.js";
+
 const router = express.Router();
 
 // Get all approved businesses (public)
-router.get(
-  "/approved",
-  getApprovedBusinesses
-);
+router.get("/approved", getApprovedBusinesses);
 
 // Get a single approved business (public)
 router.get("/public/:id", getPublicBusinessById);
@@ -41,6 +41,15 @@ router.get(
   protect,
   authorizeRoles("business"),
   getMyBusinesses
+);
+
+// Upload business logo
+router.post(
+  "/:id/logo",
+  protect,
+  authorizeRoles("business"),
+  upload.single("logo"),
+  uploadBusinessLogo
 );
 
 // Update a business profile

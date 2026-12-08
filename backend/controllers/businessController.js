@@ -2,6 +2,7 @@
 import Business from "../models/Business.js";
 import mongoose from "mongoose";
 import { notifyAdmins } from "../services/notificationService.js";
+import cloudinary from "../config/cloudinary.js";
 
 // REGISTER A NEW BUSINESS
 export const registerBusiness = async (req, res) => {
@@ -377,6 +378,83 @@ export const getPublicBusinessById = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to retrieve business details.",
+    });
+  }
+};
+
+
+// UPLOAD BUSINESS LOGO
+export const uploadBusinessLogo = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid business ID.",
+      });
+    }
+
+    if (!req.file) {
+      return res.status(400).json({
+        success: false,
+        message: "Please select a logo image.",
+      });
+    }
+
+    const business = await Business.findById(id);
+
+    if (!business) {
+      return res.status(404).json({
+        success: false,
+        message: "Business not found.",
+      });
+    }
+
+    // Only the business owner can upload its logo
+    if (business.owner.toString() !== req.user._id.toString()) {
+      return res.status(403).json({
+        success: false,
+        message: "You are not authorized to upload this logo.",
+      });
+    }
+
+    // Upload image to Cloudinary
+    const uploadResult = await new Promise((resolve, reject) => {
+      const stream = cloudinary.uploader.upload_stream(
+        {
+          folder: "appointee/business-logos",
+          transformation: [
+            { width: 600, height: 600, crop: "limit" },
+          ],
+        },
+        (error, result) => {
+          if (error) {
+            reject(error);
+          } else {
+            resolve(result);
+          }
+        }
+      );
+
+      stream.end(req.file.buffer);
+    });
+
+    // Save the permanent image URL
+    business.logo = uploadResult.secure_url;
+    await business.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "Business logo uploaded successfully!",
+      business,
+    });
+  } catch (error) {
+    console.error("Business logo upload error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to upload business logo.",
     });
   }
 };
